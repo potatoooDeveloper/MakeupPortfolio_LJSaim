@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makeup Artist Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- ✅ NAVBAR -->
+    <nav class="w-full bg-white shadow-sm py-4 px-6 fixed top-0 left-0 z-10">
+        <div class="flex justify-between items-center max-w-5xl mx-auto">
+            <h1 class="text-lg font-semibold">Makeup by [Your Name]</h1>
+            <div class="space-x-4 hidden sm:block">
+                <a href="#about" class="hover:text-pink-500">About</a>
+                <a href="#services" class="hover:text-pink-500">Services</a>
+                <a href="#gallery" class="hover:text-pink-500">Gallery</a>
+                <a href="#contact" class="hover:text-pink-500">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ✅ BIG HERO LOGO (First Page Content) -->
+    <section class="h-screen flex flex-col justify-center items-center pt-20">
+        <img src="LOGO.jpg" 
+             class="w-[85%] sm:w-[60%] md:w-[45%] lg:w-[35%] mx-auto object-contain">
+        
+        <h2 class="mt-6 text-2xl sm:text-3xl md:text-4xl font-semibold text-gray-700 text-center">
+            Professional Makeup Artist
+        </h2>
+
+        <p class="mt-2 text-gray-500 text-center max-w-md">
+            Specializing in weddings, graduations, photoshoots, and glam makeovers.
+        </p>
+    </section>
+
+    <!-- ✅ ABOUT -->
+    <section id="about" class="max-w-4xl mx-auto px-6 py-16">
+        <h2 class="text-3xl font-bold mb-4">About Me</h2>
+        <p class="text-gray-600 leading-relaxed">
+            I am a certified makeup artist with experience in bridal makeup, event glam, 
+            and creative looks. My goal is to enhance your natural beauty with a soft, 
+            elegant touch.
+        </p>
+    </section>
+
+    <!-- ✅ SERVICES -->
+    <section id="services" class="max-w-4xl mx-auto px-6 py-16">
+        <h2 class="text-3xl font-bold mb-4">Services</h2>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="p-4 bg-white shadow rounded-xl">
+                <h3 class="font-semibold text-lg">Bridal Makeup</h3>
+                <p class="text-gray-600 text-sm mt-2">For weddings and prenup sessions.</p>
+            </div>
+
+            <div class="p-4 bg-white shadow rounded-xl">
+                <h3 class="font-semibold text-lg">Graduation Glam</h3>
+                <p class="text-gray-600 text-sm mt-2">For commencement photos and ceremonies.</p>
+            </div>
+
+            <div class="p-4 bg-white shadow rounded-xl">
+                <h3 class="font-semibold text-lg">Photoshoot Looks</h3>
+                <p class="text-gray-600 text-sm mt-2">Perfect for studio sessions and model shoots.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ DYNAMIC GALLERY -->
+    <section id="gallery" class="max-w-5xl mx-auto px-6 py-16">
+        <h2 class="text-3xl font-bold mb-6">Gallery</h2>
+
+        <div id="gallery-container"></div>
+    </section>
+
+    <!-- ✅ CONTACT -->
+    <section id="contact" class="max-w-4xl mx-auto px-6 py-16">
+        <h2 class="text-3xl font-bold mb-4">Contact</h2>
+        <p class="text-gray-600">For bookings and inquiries, message me on:</p>
+
+        <ul class="mt-4 space-y-2">
+            <li><strong>Facebook:</strong> Your FB Page</li>
+            <li><strong>Instagram:</strong> @yourmakeuphandle</li>
+            <li><strong>Phone:</strong> 09XX-XXX-XXXX</li>
+        </ul>
+    </section>
+
+    <footer class="py-6 text-center text-gray-500">
+        © 2025 Makeup by [Your Name] — All Rights Reserved
+    </footer>
+
+    <!-- ✅ AUTO-LOAD GALLERY FROM NODE API -->
+    <script>
+    async function loadGallery() {
+        try {
+            const res = await fetch("/api/gallery");
+            const sets = await res.json();
+
+            const galleryDiv = document.getElementById("gallery-container");
+
+            sets.forEach(set => {
+
+                // Section wrapper
+                const wrapper = document.createElement("div");
+                wrapper.className = "mb-12";
+
+                const title = document.createElement("h3");
+                title.textContent = set.set.toUpperCase();
+                title.className = "text-xl font-bold mb-3";
+                wrapper.appendChild(title);
+
+                const scrollBox = document.createElement("div");
+                scrollBox.className = "flex gap-3 overflow-x-auto pb-3";
+
+                set.images.forEach(imgSrc => {
+                    const img = document.createElement("img");
+                    img.src = imgSrc;
+                    img.className = "h-40 sm:h-48 md:h-56 object-cover rounded-lg shadow";
+                    scrollBox.appendChild(img);
+                });
+
+                wrapper.appendChild(scrollBox);
+                galleryDiv.appendChild(wrapper);
+            });
+
+        } catch (err) {
+            console.error("Gallery load failed:", err);
+        }
+    }
+
+    loadGallery();
+    </script>
+
+</body>
+</html>
